@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Photo Gallery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 1rem;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100">
+    <div class="container mx-auto px-4 py-8">
+      <h1 class="text-4xl font-bold text-center mb-8 text-gray-800">
+        Photo Gallery
+      </h1>
+      <div id="gallery" class="gallery-grid"></div>
+      <div id="pagination" class="mt-8 flex justify-center space-x-2"></div>
+    </div>
+
+    <div
+      id="popup"
+      class="fixed inset-0 bg-black bg-opacity-75 hidden flex items-center justify-center"
+    >
+      <div class="relative">
+        <img
+          id="popupImage"
+          src="/placeholder.svg"
+          alt="Full size image"
+          class="max-w-full max-h-[90vh] rounded-lg shadow-lg"
+        />
+        <button
+          id="closePopup"
+          class="absolute top-4 right-4 text-white text-2xl hover:text-gray-300"
+        >
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

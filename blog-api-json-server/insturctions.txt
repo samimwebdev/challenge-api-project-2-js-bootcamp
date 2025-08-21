@@ -1,0 +1,60 @@
+Blog API Instructions & Requirements (using json-server)
+
+Overview:
+Create a fake REST API for a blog using json-server. The API should have three main entities: Author, Post, and Comment. Each entity should have appropriate fields and relationships.
+
+Entities & Relationships:
+
+1. Author
+   - id (number, unique)
+   - name (string)
+   - email (string, unique)
+   - bio (string, optional)
+   - Each author can have multiple posts.
+
+2. Post
+   - id (number, unique)
+   - title (string)
+   - content (string)
+   - publishedAt (date string)
+   - authorId (number, references Author)
+   - Each post can have multiple comments.
+
+3. Comment
+   - id (number, unique)
+   - postId (number, references Post)
+   - authorId (number, references Author)
+   - content (string)
+   - createdAt (date string)
+
+Requirements:
+
+- Use a db.json file to store data for authors, posts, and comments.
+- Establish relationships using foreign keys (authorId, postId).
+- Support CRUD operations for all entities via REST endpoints.
+- Example endpoints:
+  - GET /authors, GET /authors/:id
+  - GET /posts, GET /posts/:id
+  - GET /comments, GET /comments/:id
+  - GET /posts?authorId=1 (filter posts by author)
+  - GET /comments?postId=1 (filter comments by post)
+- Use _expand and _embed for nested data (e.g., GET /posts?_expand=author&_embed=comments).
+- Validate required fields when creating or updating entities.
+- Use json-server's default port (3000) or specify another if needed.
+
+How to Run:
+
+1. Install json-server globally (if not already):
+   npm install -g json-server (latest version may have issue in relationships query, research your own)
+
+2. Create a db.json file with sample data for authors, posts, and comments.
+
+3. Start the server:
+   json-server --watch db.json
+
+4. Access the API at http://localhost:3000
+
+Tips:
+
+- Use tools like Postman or VS Code REST Client to test endpoints.
+- Refer to json-server documentation
